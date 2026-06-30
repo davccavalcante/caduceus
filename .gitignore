@@ -1,0 +1,43 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test and coverage
+coverage/
+.vitest/
+
+# Packed tarballs
+*.tgz
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Benchmark and local data artifacts
+benchmarks/*.csv
+benchmarks/*.json
+*.run.json
+*.trace.json
+*.route.json
+caduceus-store/
+
+# Local continuity files, never published or committed
+TASK.md
+AGENTS.md
+AUDIT.md

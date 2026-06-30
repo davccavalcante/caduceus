@@ -1,0 +1,207 @@
+{
+  "name": "@takk/caduceus",
+  "version": "1.0.0",
+  "description": "Provider-agnostic transport and routing for LLMs: normalize OpenAI, Anthropic, and Gemini, route by cost, quality, or latency with per-model circuit breakers, USD budgets, and an auditable route trace. Zero dependencies, node-free core, TypeScript-first.",
+  "keywords": [
+    "llm-transport",
+    "model-routing",
+    "provider-agnostic",
+    "failover",
+    "circuit-breaker",
+    "streaming",
+    "tool-calling",
+    "openai",
+    "anthropic",
+    "gemini",
+    "openai-compatible",
+    "vercel-ai-sdk",
+    "mcp",
+    "local-first",
+    "budget",
+    "edge",
+    "nodejs",
+    "zero-dependency",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "author": "David C Cavalcante <davcavalcante@proton.me> (https://takk.ag)",
+  "homepage": "https://davccavalcante.github.io/caduceus/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/caduceus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/caduceus/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "bin": {
+    "caduceus": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "SPEC.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./transport": {
+      "import": {
+        "types": "./dist/transport/index.d.ts",
+        "default": "./dist/transport/index.js"
+      },
+      "require": {
+        "types": "./dist/transport/index.d.cts",
+        "default": "./dist/transport/index.cjs"
+      }
+    },
+    "./provider": {
+      "import": {
+        "types": "./dist/provider/index.d.ts",
+        "default": "./dist/provider/index.js"
+      },
+      "require": {
+        "types": "./dist/provider/index.d.cts",
+        "default": "./dist/provider/index.cjs"
+      }
+    },
+    "./codec": {
+      "import": {
+        "types": "./dist/codec/index.d.ts",
+        "default": "./dist/codec/index.js"
+      },
+      "require": {
+        "types": "./dist/codec/index.d.cts",
+        "default": "./dist/codec/index.cjs"
+      }
+    },
+    "./strategy": {
+      "import": {
+        "types": "./dist/strategy/index.d.ts",
+        "default": "./dist/strategy/index.js"
+      },
+      "require": {
+        "types": "./dist/strategy/index.d.cts",
+        "default": "./dist/strategy/index.cjs"
+      }
+    },
+    "./breaker": {
+      "import": {
+        "types": "./dist/breaker/index.d.ts",
+        "default": "./dist/breaker/index.js"
+      },
+      "require": {
+        "types": "./dist/breaker/index.d.cts",
+        "default": "./dist/breaker/index.cjs"
+      }
+    },
+    "./budget": {
+      "import": {
+        "types": "./dist/budget/index.d.ts",
+        "default": "./dist/budget/index.js"
+      },
+      "require": {
+        "types": "./dist/budget/index.d.cts",
+        "default": "./dist/budget/index.cjs"
+      }
+    },
+    "./trace": {
+      "import": {
+        "types": "./dist/trace/index.d.ts",
+        "default": "./dist/trace/index.js"
+      },
+      "require": {
+        "types": "./dist/trace/index.d.cts",
+        "default": "./dist/trace/index.cjs"
+      }
+    },
+    "./adapter": {
+      "import": {
+        "types": "./dist/adapter/index.d.ts",
+        "default": "./dist/adapter/index.js"
+      },
+      "require": {
+        "types": "./dist/adapter/index.d.cts",
+        "default": "./dist/adapter/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.js"
+      },
+      "require": {
+        "types": "./dist/node/index.d.cts",
+        "default": "./dist/node/index.cjs"
+      }
+    },
+    "./edge": {
+      "import": {
+        "types": "./dist/edge/index.d.ts",
+        "default": "./dist/edge/index.js"
+      },
+      "require": {
+        "types": "./dist/edge/index.d.cts",
+        "default": "./dist/edge/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "publint": "publint",
+    "attw": "attw --pack . --profile node16",
+    "size": "size-limit",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.4",
+    "@biomejs/biome": "^2.5.1",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.0.0",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.9"
+  },
+  "peerDependencies": {
+    "@takk/keymesh": "^1.0.0",
+    "@takk/coryphaeus": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/keymesh": {
+      "optional": true
+    },
+    "@takk/coryphaeus": {
+      "optional": true
+    }
+  }
+}

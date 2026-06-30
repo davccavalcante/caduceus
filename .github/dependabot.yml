@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: "Europe/Madrid"
+    # Zero open PRs: the Creator controls dependency bumps manually via `ncu -u`.
+    # A nonzero limit opens version PRs on the first push and pollutes the launch.
+    open-pull-requests-limit: 0
+    versioning-strategy: increase
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: "Europe/Madrid"
+    # Zero open PRs: ci-actions majors are bumped by hand when a new package is
+    # scaffolded, never by the bot.
+    open-pull-requests-limit: 0
